@@ -5,7 +5,7 @@
 # Datadog (https://www.datadoghq.com/)
 # Copyright 2025-present Datadog, Inc.
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0.403 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.100 AS build
 WORKDIR /app
 
 COPY *.csproj ./
@@ -14,7 +14,7 @@ RUN dotnet restore dotnet.csproj
 COPY . .
 RUN dotnet publish dotnet.csproj -c Release -o out --no-restore
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0.14
+FROM mcr.microsoft.com/dotnet/runtime:11.0.0
 WORKDIR /app
 
 # Copy the built application

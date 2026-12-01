@@ -5,7 +5,7 @@
 # Datadog (https://www.datadoghq.com/)
 # Copyright 2025-present Datadog, Inc.
 
-FROM python:3.14.7-slim
+FROM python:3.15.2-slim
 
 WORKDIR /app
 
