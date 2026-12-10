@@ -1,0 +1,83 @@
+{
+  "dependencies" : [ {
+    "groupId" : "com.datadoghq",
+    "artifactId" : "dd-trace-api",
+    "version" : "1.69.1",
+    "scope" : "compile",
+    "type" : "jar",
+    "optional" : false,
+    "integrity" : "sha512:H4ZtWtGOtIj/7pD6hGsdkT90bZ/DeTHV8uqGcKTZhCvSMeQwzSC+2SvuFABAxtN4pTaeABI7nAdQjx3cvukFjw=="
+  }, {
+    "groupId" : "com.fasterxml.jackson.core",
+    "artifactId" : "jackson-annotations",
+    "version" : "2.23",
+    "scope" : "compile",
+    "type" : "jar",
+    "optional" : false,
+    "integrity" : "sha512:fIBON99JxkhehLWIfRoxc6EdtTJnqilmiwdTepAcyGiCBHVSNQ4uNFe68JZ4NQG70V6k/9qxPPVzltb20U0NmA=="
+  }, {
+    "groupId" : "com.fasterxml.jackson.core",
+    "artifactId" : "jackson-core",
+    "version" : "2.23.0",
+    "scope" : "compile",
+    "type" : "jar",
+    "optional" : false,
+    "integrity" : "sha512:HkfC+gzOJ0UhYoNvMtCr9p4hZnwcicEq4hl/Xc/YJjVfx6Pa0jjdigYrHPcZoIA6VmEuMuOQog2tMMXTk3WKsg=="
+  }, {
+    "groupId" : "com.fasterxml.jackson.core",
+    "artifactId" : "jackson-databind",
+    "version" : "2.23.0",
+    "scope" : "compile",
+    "type" : "jar",
+    "optional" : false,
+    "integrity" : "sha512:M2m1z1aT8Z+IW5b08C0m/nZACWgJypCYhqoe+PXpoNugysUzchKdgTiQ2RBwFUXmc2kvVgG4OZiBWQmaYZ/OEA=="
+  }, {
+    "groupId" : "com.google.cloud.functions",
+    "artifactId" : "functions-framework-api",
+    "version" : "2.0.2",
+    "scope" : "compile",
+    "type" : "jar",
+    "optional" : false,
+    "integrity" : "sha512:m5SwEIStPxtNZYRPbBP4i0iEQFdl3t/9f5gyMFnPD8k+8usqqPqvpMdvTCEUlBisnhW+ptcqaIAqgwQARnj45Q=="
+  }, {
+    "groupId" : "io.cloudevents",
+    "artifactId" : "cloudevents-api",
+    "version" : "4.0.2",
+    "scope" : "compile",
+    "type" : "jar",
+    "optional" : false,
+    "integrity" : "sha512:EuulNYGt/eUR//bFYdS4m32LiBFNdIKtMuJd7hftfO1nV7JzLDxMu+uc6upyihX68sFMCllKbYbPEFH6KL6IGQ=="
+  }, {
+    "groupId" : "org.apache.logging.log4j",
+    "artifactId" : "log4j-api",
+    "version" : "2.26.1",
+    "scope" : "compile",
+    "type" : "jar",
+    "optional" : false,
+    "integrity" : "sha512:8p92l+6NjYJOXa0zq72dG96knmnDlIQ2KkB3no0SCADvN7NwLElYmtH8Vjm3BPrvK/tZIAG0E+ignm1ZR+uuHg=="
+  }, {
+    "groupId" : "org.apache.logging.log4j",
+    "artifactId" : "log4j-core",
+    "version" : "2.26.1",
+    "scope" : "compile",
+    "type" : "jar",
+    "optional" : false,
+    "integrity" : "sha512:ZHz+d3d4HD2x/2PJw6bdiuFgmNNKR6/Tn2Iys77zJSWjqdtfNtVFc0vnzxdB/8DVerm+FokD0oQV087JC2+rsQ=="
+  }, {
+    "groupId" : "org.apache.logging.log4j",
+    "artifactId" : "log4j-layout-template-json",
+    "version" : "2.26.1",
+    "scope" : "compile",
+    "type" : "jar",
+    "optional" : false,
+    "integrity" : "sha512:4OLQ8hlXK60I4vc/RRh0q1TO4mzN4kqW/PU5GRomouDdM2jjPWDCPIYxLT32mm/RPGfKR930nGRvG4XILl/SKw=="
+  }, {
+    "groupId" : "org.slf4j",
+    "artifactId" : "slf4j-api",
+    "version" : "1.7.30",
+    "scope" : "compile",
+    "type" : "jar",
+    "optional" : false,
+    "integrity" : "sha512:5UNYUlad2llrpGE4r47pxOy6inpD9PHniXrrRDBSOg8DcIintjh331c0V48Z0zHwPXsPMtWubEJd8hGUez5hcw=="
+  } ]
+}

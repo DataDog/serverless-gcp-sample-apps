@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 WORKDIR /app
 
 # Copy Maven wrapper and dependencies
-COPY pom.xml mvnw ./
+COPY pom.xml dependencies-lock.json mvnw ./
 COPY .mvn .mvn/
 RUN ./mvnw dependency:go-offline
 
