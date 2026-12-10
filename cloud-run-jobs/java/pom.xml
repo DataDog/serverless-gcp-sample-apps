@@ -71,6 +71,19 @@
 					<fileTemplate>/org/codehaus/mojo/license/third-party-file-groupByMultiLicense.ftl</fileTemplate>
 				</configuration>
 			</plugin>
+			<plugin>
+				<groupId>se.vandmo</groupId>
+				<artifactId>dependency-lock-maven-plugin</artifactId>
+				<version>1.4.0</version>
+				<executions>
+					<execution>
+						<phase>validate</phase>
+						<goals>
+							<goal>check</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
 		</plugins>
 	</build>
 
