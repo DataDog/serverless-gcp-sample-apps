@@ -61,7 +61,7 @@ echo -e "${YELLOW}Fetching open automated dependency PRs...${RESET}"
 
 PR_DATA=$(gh pr list \
   --state open \
-  --json number,title,headRefName,url,mergeable,author \
+  --json number,title,headRefName,url,mergeable,author,labels \
   --limit 100)
 
 if [[ -z "$PR_DATA" ]] || [[ "$PR_DATA" == "[]" ]]; then
@@ -70,6 +70,9 @@ if [[ -z "$PR_DATA" ]] || [[ "$PR_DATA" == "[]" ]]; then
 fi
 
 # Parse and sort PRs by number (bash 3.2 compatible)
+# Dependabot PRs are matched by author (GitHub fixes the `app/dependabot`
+# login). Campaigner PRs are matched by the `campaigner-automated-change`
+# label, because the campaigner app's login changes when the app is rotated.
 declare -a PR_LINES
 while IFS= read -r line; do
     PR_LINES+=("$line")
@@ -77,7 +80,7 @@ done < <(echo "$PR_DATA" | jq -r '
   sort_by(.number)
   | .[]
   | select(.mergeable == "MERGEABLE")
-  | select(.author.login == "app/dependabot" or .author.login == "app/gh-worker-campaigns-3e9aa4")
+  | select(.author.login == "app/dependabot" or any(.labels[]; .name == "campaigner-automated-change"))
   | "\(.number)|\(.title)|\(.headRefName)|\(.url)"')
 
 if [[ ${#PR_LINES[@]} -eq 0 ]]; then
@@ -195,6 +198,58 @@ if [[ ${#SUCCESSFUL_PRS[@]} -eq 0 ]]; then
     echo -e "${RED}❌ No PRs were successfully combined${RESET}"
     echo "All PRs had conflicts. Manual intervention required."
     exit 1
+fi
+
+# Bot PRs bump pom.xml but not dependencies-lock.json, and the Maven build's
+# dependency-lock check rejects the mismatch. Regenerate each lockfile whose
+# pom.xml changed on this branch.
+LOCK_DIRS=$(git diff --name-only "origin/${MAIN_BRANCH}...HEAD" -- '*/pom.xml' \
+    | xargs -n1 dirname 2>/dev/null \
+    | while read -r DIR; do [ -f "$DIR/dependencies-lock.json" ] && echo "$DIR"; done || true)
+if [[ -n "$LOCK_DIRS" ]]; then
+    if ! command -v mvn &> /dev/null; then
+        echo -e "${RED}❌ Maven is needed to regenerate dependencies-lock.json in:${RESET}"
+        echo "$LOCK_DIRS"
+        echo "Install Maven, then rerun this script from ${CURRENT_BRANCH}."
+        exit 1
+    fi
+    echo -e "${YELLOW}Regenerating Maven lockfiles...${RESET}"
+    while read -r DIR; do
+        echo -e "  ${DIR}"
+        (cd "$DIR" && mvn -B -q se.vandmo:dependency-lock-maven-plugin:lock)
+        git add "$DIR/dependencies-lock.json"
+    done <<< "$LOCK_DIRS"
+    if ! git diff --cached --quiet; then
+        git commit -m "chore(deps): regenerate Java dependency lockfiles"
+    fi
+    echo ""
+fi
+
+# Hashed Python requirements.txt files are compiled from requirements.in.
+# Recompile any that changed on this branch so merged bumps stay consistent.
+# Keep the Python version from uv's header; default to the functions' 3.13.
+PY_DIRS=$(git diff --name-only "origin/${MAIN_BRANCH}...HEAD" -- '*/requirements.in' '*/requirements.txt' \
+    | xargs -n1 dirname 2>/dev/null | sort -u \
+    | while read -r DIR; do [ -f "$DIR/requirements.in" ] && echo "$DIR"; done || true)
+if [[ -n "$PY_DIRS" ]]; then
+    if ! command -v uv &> /dev/null; then
+        echo -e "${RED}❌ uv is needed to recompile requirements.txt in:${RESET}"
+        echo "$PY_DIRS"
+        echo "Install uv, then rerun this script from ${CURRENT_BRANCH}."
+        exit 1
+    fi
+    echo -e "${YELLOW}Recompiling Python lockfiles...${RESET}"
+    while read -r DIR; do
+        PY_VERSION=$(sed -n 's/.*--python-version \([0-9.]*\).*/\1/p' "$DIR/requirements.txt" | head -1)
+        echo -e "  ${DIR} (Python ${PY_VERSION:-3.13})"
+        (cd "$DIR" && uv pip compile --quiet requirements.in --output-file requirements.txt \
+            --generate-hashes --python-version "${PY_VERSION:-3.13}" --python-platform linux)
+        git add "$DIR/requirements.txt"
+    done <<< "$PY_DIRS"
+    if ! git diff --cached --quiet; then
+        git commit -m "chore(deps): recompile Python lockfiles"
+    fi
+    echo ""
 fi
 
 # Push branch
