@@ -1,0 +1,4 @@
+datadog==0.56.0
+ddtrace==4.17.2
+gunicorn==27.0.1
+structlog==26.1.0
