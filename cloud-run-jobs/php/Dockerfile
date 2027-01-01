@@ -5,7 +5,7 @@
 # Datadog (https://www.datadoghq.com/)
 # Copyright 2025-present Datadog, Inc.
 
-FROM php:8.6.0-cli
+FROM php:8.6.1-cli
 
 WORKDIR /app
 
