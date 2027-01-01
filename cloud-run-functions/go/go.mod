@@ -7,7 +7,7 @@ toolchain go1.26.2
 require (
 	github.com/DataDog/dd-trace-go/contrib/sirupsen/logrus/v2 v2.12.0
 	github.com/DataDog/dd-trace-go/v2 v2.12.0
-	github.com/GoogleCloudPlatform/functions-framework-go v1.9.2
+	github.com/GoogleCloudPlatform/functions-framework-go v1.9.3
 	github.com/sirupsen/logrus v1.10.2
 )
 
